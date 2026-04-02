@@ -1,0 +1,20 @@
+/**
+ * src/styles/settings.scss
+ *
+ * Configures SASS variables and Vuetify overwrites
+ */
+
+/* Vuetify theme settings */
+* {
+  font-family: 'Inter', sans-serif !important;
+}
+
+.v-card-title {
+  font-size: 1.1rem !important;
+  line-height: 1.2;
+}
+
+/* Este es un archivo CSS donde defines tu clase */
+.Vue-Toastification__container.top-right.toast-custom {
+  top: 4em;
+}
