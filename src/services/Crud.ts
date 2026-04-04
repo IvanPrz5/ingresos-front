@@ -4,7 +4,7 @@ export class Crud {
     API_URL: string;
 
     constructor(nameComponent: string) {
-        this.API_URL = "http://172.16.50.40:8585/api/v1/" + nameComponent;
+        this.API_URL = "http://127.0.0.1:8585/api/v1/" + nameComponent;
     }
 
     async findAll() {

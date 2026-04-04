@@ -9,64 +9,56 @@
       <path d="M0,500 C180,420 360,560 540,480 C720,400 900,550 1080,470 C1260,390 1380,460 1440,440 L1440,900 L0,900 Z"
             fill="#93c5fd" opacity="0.55"/>
       <path
-          d="M0,650 C200,580 400,700 600,630 C800,560 1000,680 1200,610 C1350,555 1400,610 1440,600 L1440,900 L0,900 Z"
-          fill="#60a5fa" opacity="0.50"/>
+        d="M0,650 C200,580 400,700 600,630 C800,560 1000,680 1200,610 C1350,555 1400,610 1440,600 L1440,900 L0,900 Z"
+        fill="#60a5fa" opacity="0.50"/>
     </svg>
 
     <!-- Tarjeta de login -->
     <v-card class="login-card bg-white" elevation="4">
       <v-card-text class="pa-10">
         <div class="mb-6">
-          <div class="login-title">Iniciar Sesión</div>
+          <div class="login-title">Hola, Bienvenido</div>
           <div class="text-body-2 text-grey mt-1">Por favor ingresa tus credenciales</div>
         </div>
 
         <v-form ref="loginForm" fast-fail @submit.prevent>
           <!-- Email -->
           <v-text-field
-              v-model="usuario.email"
-              :rules="[Rules.required]"
-              density="compact"
-              placeholder="Email"
-              prepend-inner-icon="mdi-email-outline"
-              variant="outlined"
+            v-model="usuario.email"
+            :rules="[Rules.required]"
+            density="compact"
+            placeholder="Email"
+            prepend-inner-icon="mdi-email-outline"
+            variant="outlined"
           />
 
           <!-- Contraseña -->
           <v-text-field
-              v-model="usuario.password"
-              :rules="[Rules.required]"
-              :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
-              :type="visible ? 'text' : 'password'"
-              density="compact"
-              placeholder="Password"
-              prepend-inner-icon="mdi-lock-outline"
-              variant="outlined"
-              @click:append-inner="visible = !visible"
-              @keyup.enter="login"
+            v-model="usuario.password"
+            :rules="[Rules.required]"
+            :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
+            :type="visible ? 'text' : 'password'"
+            density="compact"
+            placeholder="Password"
+            prepend-inner-icon="mdi-lock-outline"
+            variant="outlined"
+            @click:append-inner="visible = !visible"
+            @keyup.enter="login"
           />
 
           <!-- Remember me + Reset password -->
-          <div class="d-flex align-center justify-space-between mb-3">
-            <v-checkbox
-                v-model="rememberMe"
-                label="Recuerdame"
-                color="#2563eb"
-                density="compact"
-                hide-details
-                class="remember-checkbox"
-            />
+          <div class="d-flex justify-end align-center mb-5">
             <a class="reset-link text-body-2" href="#">Olvide mi contraseña</a>
           </div>
 
           <!-- Botón -->
           <v-btn
-              block
-              size="large"
-              color="primary"
-              @click="login"
+            block
+            size="large"
+            color="primary"
+            @click="login"
           >
-            Log In
+            Iniciar Sesión
           </v-btn>
         </v-form>
       </v-card-text>
@@ -98,26 +90,26 @@ const rememberMe = ref(false);
 
 function login() {
   authService
-      .login(usuario.value)
-      .then((response) => {
-        localStorage.setItem("token", response.data.data.token);
-        appStore.setUsuarioState(response.data.data.usuario);
-        localStorage.setItem(
-            "usuario",
-            JSON.stringify(response.data.data.usuario)
-        );
+    .login(usuario.value)
+    .then((response) => {
+      localStorage.setItem("token", response.data.data.token);
+      appStore.setUsuarioState(response.data.data.usuario);
+      localStorage.setItem(
+        "usuario",
+        JSON.stringify(response.data.data.usuario)
+      );
 
-        isAuthorizathed(response.data.data.usuario.id);
+      isAuthorizathed(response.data.data.usuario.id);
 
-        if (findRoleAuthorizated(response.data.data.usuario.role)) {
-          router.push({path: "/home"});
-        } else {
-          findFirstByOrderByIdAsc();
-        }
-      })
-      .catch((e) => {
-        console.log("Fatal " + e);
-      });
+      if (findRoleAuthorizated(response.data.data.usuario.role)) {
+        router.push({path: "/home"});
+      } else {
+        findFirstByOrderByIdAsc();
+      }
+    })
+    .catch((e) => {
+      console.log("Fatal " + e);
+    });
 }
 
 function isAuthorizathed(id: number) {
