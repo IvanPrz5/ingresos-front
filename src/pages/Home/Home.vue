@@ -1,19 +1,19 @@
 <template>
   <v-row no-gutters>
     <v-col
-        v-for="item in modules"
-        :key="item.id"
-        class="py-2 px-2"
-        cols="12"
-        md="6"
-        sm="12"
+      v-for="item in modules"
+      :key="item.id"
+      class="py-2 px-2"
+      cols="12"
+      md="6"
+      sm="12"
     >
       <v-card>
         <v-img
-            gradient="to top right, rgba(100,115,201,.33), rgba(25,32,72,.7)"
-            height="250"
-            :src="item.image"
-            cover
+          gradient="to top right, rgba(100,115,201,.33), rgba(25,32,72,.7)"
+          height="250"
+          :src="item.image"
+          cover
         ></v-img>
         <v-card-title>
           {{ item.nombre }}
@@ -24,11 +24,11 @@
         <v-divider class="mx-4 my-3"></v-divider>
         <v-card-actions>
           <v-btn
-              color="primary"
-              text="Seleccionar"
-              block
-              variant="tonal"
-              @click="toPath(item)"
+            color="primary"
+            text="Seleccionar"
+            block
+            variant="tonal"
+            @click="toPath(item)"
           >
           </v-btn
           >
@@ -66,8 +66,8 @@ function toPath(module: Modules) {
   localStorage.setItem("module", JSON.stringify(module));
   appStore.setModuleState(module);
   setTimeout(() => {
-    if (module.nombre == 'Ingresos') {
-      window.location.href = "/ingresos/data-sources";
+    if (module.nombre == 'Facturación') {
+      window.location.href = "/facturacion/data-sources";
     } else {
       window.location.href = module.path;
     }

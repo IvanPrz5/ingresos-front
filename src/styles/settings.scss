@@ -18,3 +18,7 @@
 .Vue-Toastification__container.top-right.toast-custom {
   top: 4em;
 }
+
+.control-transition-configurator {
+  transition: transform 0.3s ease !important;
+}

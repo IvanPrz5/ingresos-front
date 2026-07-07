@@ -1,0 +1,68 @@
+.concept-card {
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.total-input-wrapper {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: linear-gradient(
+                  135deg,
+                  rgba(25, 118, 210, 0.08),
+                  rgba(25, 118, 210, 0.03)
+  );
+  border: 1px solid rgba(25, 118, 210, 0.10);
+  transition: all .2s ease;
+}
+
+.total-input-wrapper:focus-within {
+  border-color: rgb(25, 118, 210);
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.10);
+}
+
+.currency-symbol {
+  font-size: 17px;
+  font-weight: 700;
+  margin-right: 6px;
+  color: rgb(25, 118, 210);
+}
+
+.total-input :deep(input) {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgb(35, 35, 35);
+  opacity: 1;
+}
+
+.total-input :deep(.v-field) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.total-input :deep(.v-field__outline) {
+  display: none;
+}
+
+.total-input :deep(.v-field__input) {
+  padding: 0;
+  min-height: auto;
+}

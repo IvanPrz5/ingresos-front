@@ -4,14 +4,14 @@
       Panel de Data Sources
       <v-spacer></v-spacer>
       <v-text-field
-          v-model="search"
-          class="mr-2"
-          label="Buscar"
-          density="compact"
-          prepend-inner-icon="mdi-magnify"
-          variant="outlined"
-          hide-details
-          autofocus
+        v-model="search"
+        class="mr-2"
+        label="Buscar"
+        density="compact"
+        prepend-inner-icon="mdi-magnify"
+        variant="outlined"
+        hide-details
+        autofocus
       ></v-text-field>
       <v-divider class="mx-3" inset vertical></v-divider>
       <v-btn color="primary" @click="open()">
@@ -21,14 +21,14 @@
     <v-divider></v-divider>
     <v-card-text class="no-margin-top">
       <v-data-table
-          v-if="desserts.length > 0"
-          v-model:expanded="expanded"
-          :search="search"
-          :headers="headers"
-          :items="desserts"
-          item-value="id"
-          items-per-page="-1"
-          hide-default-footer
+        v-if="desserts.length > 0"
+        v-model:expanded="expanded"
+        :search="search"
+        :headers="headers"
+        :items="desserts"
+        item-value="id"
+        items-per-page="-1"
+        hide-default-footer
       >
         <template v-slot:[`item.actions`]="{ item }">
           <v-btn variant="text" color="success" @click="selectDataSource(item)">
@@ -48,8 +48,8 @@
                 <v-list-item-title> Editar</v-list-item-title>
               </v-list-item>
               <v-list-item
-                  class="cursor-pointer"
-                  @click="initDataSource(item)"
+                class="cursor-pointer"
+                @click="initDataSource(item)"
               >
                 <template v-slot:prepend>
                   <v-icon size="small">mdi-ray-start-arrow</v-icon>
@@ -61,18 +61,18 @@
         </template>
       </v-data-table>
       <v-empty-state
-          v-else
-          icon="mdi-magnify"
-          title="Sin Resultados"
-          text="No se encontraron Data Sources."
+        v-else
+        icon="mdi-magnify"
+        title="Sin Resultados"
+        text="No se encontraron Data Sources."
       >
       </v-empty-state>
     </v-card-text>
   </v-card>
   <v-dialog v-model="dialogDataSourceForm" width="500">
     <DataSourceForm
-        :idDataSource="idDataSource"
-        @data-source-change="close()"
+      :idDataSource="idDataSource"
+      @data-source-change="close()"
     ></DataSourceForm>
   </v-dialog>
 </template>
@@ -114,7 +114,7 @@ function getAllDataSources() {
         desserts.value = response.data.data;
       } else {
         localStorage.setItem("selectedDataSource", JSON.stringify(response.data.data[0]));
-        window.location.href = "/ingresos/home-ingresos"
+        window.location.href = "/facturacion/home-facturacion"
       }
     });
   }
@@ -122,16 +122,16 @@ function getAllDataSources() {
 
 function selectDataSource(item: any) {
   usuariosDataSourceService.seleccionarDataSource(item.id)
-      .then((response) => {
-        localStorage.setItem("selectedDataSource", JSON.stringify(response.data.data));
-        selectFirstEntidad();
-      })
+    .then((response) => {
+      localStorage.setItem("selectedDataSource", JSON.stringify(response.data.data));
+      selectFirstEntidad();
+    })
 }
 
 function selectFirstEntidad() {
   entidadesService.findAll().then((response) => {
     localStorage.setItem("entidad", JSON.stringify(response.data.data[0]));
-    window.location.href = "/ingresos/home-ingresos"
+    window.location.href = "/facturacion/home-facturacion"
   });
 }
 

@@ -82,8 +82,6 @@ function changeTheme(item: any) {
 </script>
 
 <style scoped>
-.control-transition-configurator {
-  transition: transform 0.3s ease !important;
-}
+
 
 </style>

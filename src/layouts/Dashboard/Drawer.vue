@@ -1,25 +1,22 @@
 <template>
   <v-navigation-drawer
-      v-if="
+    v-if="
       ($route.path != '/home' && appStore.entidad != null) ||
       appStore.module?.nombre == 'Configuración'
       "
-      v-model="appStore.drawerState"
-      width="300"
-      expand-on-hover
-      permanent
-      floating
-      rail
+    v-model="appStore.drawerState"
+    class="control-transition-configurator"
+    permanent
   >
     <v-list>
       <v-list-item
-          prepend-avatar="/entidad.png"
-          :title="
+        prepend-avatar="/entidad.png"
+        :title="
           appStore.entidad != null
             ? appStore.entidad.razonSocial
             : 'Admin'
           "
-          :subtitle="appStore.entidad != null ? appStore.entidad.rfc : '' "
+        :subtitle="appStore.entidad != null ? appStore.entidad.rfc : '' "
       ></v-list-item>
     </v-list>
     <v-divider></v-divider>
@@ -62,10 +59,10 @@ onMounted(() => {
 function findMenusByRolesAndIdModule() {
   if (appStore.usuario && appStore.module) {
     menusService
-        .findMenusByRolAndModule(appStore.usuario.id, appStore.module.id)
-        .then((response) => {
-          arrayMenu.value = response.data.data || [];
-        });
+      .findMenusByRolAndModule(appStore.usuario.id, appStore.module.id)
+      .then((response) => {
+        arrayMenu.value = response.data.data || [];
+      });
   }
 }
 
